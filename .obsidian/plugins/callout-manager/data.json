@@ -1,0 +1,112 @@
+{
+  "callouts": {
+    "custom": [
+      "unknown",
+      "insight",
+      "concept",
+      "theory",
+      "fact",
+      "secret",
+      "payload",
+      "threat",
+      "paradox",
+      "consciousness",
+      "indicator"
+    ],
+    "settings": {
+      "unknown": [
+        {
+          "changes": {
+            "icon": "lucide-astroid",
+            "color": "138, 43, 226"
+          }
+        }
+      ],
+      "insight": [
+        {
+          "changes": {
+            "icon": "lucide-aperture",
+            "color": "255, 255, 0"
+          }
+        }
+      ],
+      "caution": [
+        {
+          "changes": {
+            "icon": "lucide-badge-help",
+            "color": "0, 255, 213"
+          }
+        }
+      ],
+      "theory": [
+        {
+          "changes": {
+            "icon": "lucide-atom",
+            "color": "0, 191, 255"
+          }
+        }
+      ],
+      "fact": [
+        {
+          "changes": {
+            "icon": "lucide-badge-check",
+            "color": "0, 255, 128"
+          }
+        }
+      ],
+      "secret": [
+        {
+          "changes": {
+            "icon": "lucide-lock-keyhole",
+            "color": "191, 255, 0"
+          }
+        }
+      ],
+      "payload": [
+        {
+          "changes": {
+            "icon": "lucide-package-plus",
+            "color": "255, 119, 0"
+          }
+        }
+      ],
+      "threat": [
+        {
+          "changes": {
+            "icon": "lucide-swords",
+            "color": "255, 0, 60"
+          }
+        }
+      ],
+      "paradox": [
+        {
+          "changes": {
+            "icon": "lucide-infinity",
+            "color": "255, 0, 204"
+          }
+        }
+      ],
+      "consciousness": [
+        {
+          "changes": {
+            "icon": "lucide-sparkles",
+            "color": "0, 255, 153"
+          }
+        }
+      ],
+      "indicator": [
+        {
+          "changes": {
+            "icon": "lucide-radar",
+            "color": "0, 255, 102"
+          }
+        }
+      ]
+    }
+  },
+  "calloutDetection": {
+    "obsidian": true,
+    "theme": true,
+    "snippet": true
+  }
+}

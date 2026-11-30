@@ -1,0 +1,1356 @@
+/* ==============================================================================
+   ⚡ TACTICAL DESIGN SYSTEMS // ADVANCED FUTURISTIC CYBER UI COLLECTION
+   Engineered for Obsidian (Live Preview & Reading View)
+   Architect: GHOST_NET Tactical HUD v6.5 // Zero Mermaid Compliant
+   ============================================================================== */
+
+/* ==========================================================================
+   1. GLOBAL SYSTEM VARIABLES & SHARED TOKENS
+   ========================================================================== */
+:root {
+  /* --- FAMILY 1: QUANTUM//CRYOLATTICE --- */
+  --qc-ice-cyan: #00f0ff;
+  --qc-cryo-blue: #0088ff;
+  --qc-uv-violet: #bf00ff;
+  --qc-super-lavender: #e0b0ff;
+  --qc-dilution-gold: #ffd700;
+  --qc-deep-void: #030712;
+  --qc-surface-cold: rgba(0, 240, 255, 0.05);
+  --qc-border-ice: rgba(0, 240, 255, 0.35);
+  --qc-glow-ice: 0 0 20px rgba(0, 240, 255, 0.4);
+
+  /* --- FAMILY 2: PHANTOM//STEALTH-OPS --- */
+  --so-carbon-black: #090d14;
+  --so-ir-crimson: #ff003c;
+  --so-night-amber: #ffb800;
+  --so-target-green: #00ff66;
+  --so-stencil-slate: #405060;
+  --so-border-reticle: rgba(255, 0, 60, 0.45);
+  --so-glow-crimson: 0 0 18px rgba(255, 0, 60, 0.5);
+
+  /* --- FAMILY 3: AETHER//LIQUID-HOLO --- */
+  --lh-magenta: #ff00e5;
+  --lh-aqua: #00ffff;
+  --lh-lime: #7cff00;
+  --lh-obsidian: #060814;
+  --lh-glass-bg: rgba(6, 8, 20, 0.65);
+  --lh-border-grad: linear-gradient(135deg, rgba(0,255,255,0.7), rgba(255,0,229,0.7), rgba(124,255,0,0.7));
+  --lh-glow-prism: 0 10px 30px rgba(0, 255, 255, 0.25), 0 0 20px rgba(255, 0, 229, 0.2);
+
+  /* --- FAMILY 4: RETRO//GRID-84 (CRT) --- */
+  --crt-phosphor: #39ff14;
+  --crt-amber: #ffb000;
+  --crt-dim-green: #1b4d1b;
+  --crt-screen-bg: #040c04;
+  --crt-scanline-color: rgba(57, 255, 20, 0.08);
+  --crt-glow-phosphor: 0 0 12px rgba(57, 255, 20, 0.6);
+
+  /* --- FAMILY 5: SOLARIS//ORBITAL --- */
+  --so-solar-gold: #ffe600;
+  --so-plasma-blue: #4d7cfe;
+  --so-nebula-violet: #9d4edd;
+  --so-cosmos-dark: #02040a;
+  --so-orbital-line: rgba(77, 124, 254, 0.35);
+  --so-glow-solar: 0 0 25px rgba(255, 230, 0, 0.45);
+
+  /* --- FAMILY 6: BIO//HAZARD-X --- */
+  --bio-acid-yellow: #ccff00;
+  --bio-alert-orange: #ff5500;
+  --bio-contain-cyan: #00e5ff;
+  --bio-vault-dark: #0a0f0d;
+  --bio-hazard-stripe: repeating-linear-gradient(45deg, #ff5500, #ff5500 12px, #0a0f0d 12px, #0a0f0d 24px);
+  --bio-glow-toxic: 0 0 22px rgba(204, 255, 0, 0.5);
+}
+
+/* ==========================================================================
+   2. KEYFRAME HARDWARE-ACCELERATED ANIMATIONS
+   ========================================================================== */
+@keyframes qc-superposition {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.85; filter: drop-shadow(0 0 8px #00f0ff); }
+  50% { transform: scale(1.04) rotate(180deg); opacity: 1; filter: drop-shadow(0 0 16px #bf00ff); }
+}
+
+@keyframes qc-pulse-lattice {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.85; }
+}
+
+@keyframes so-reticle-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes so-target-ping {
+  0% { transform: scale(0.9); opacity: 1; }
+  70% { transform: scale(1.4); opacity: 0.2; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+@keyframes lh-iridescent-flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes crt-scanlines-sweep {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 100%; }
+}
+
+@keyframes crt-cursor-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes crt-flicker {
+  0% { opacity: 0.98; }
+  50% { opacity: 1; }
+  55% { opacity: 0.96; }
+  60% { opacity: 1; }
+  100% { opacity: 0.98; }
+}
+
+@keyframes solaris-orbit-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes bio-hazard-flash {
+  0%, 100% { opacity: 0.8; box-shadow: 0 0 15px rgba(255, 85, 0, 0.4); }
+  50% { opacity: 1; box-shadow: 0 0 30px rgba(255, 85, 0, 0.85); }
+}
+
+/* Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   3. FAMILY 1: QUANTUM//CRYOLATTICE COMPONENTS
+   ========================================================================== */
+.qc-containment-card {
+  background: radial-gradient(circle at top right, rgba(191, 0, 255, 0.12) 0%, rgba(3, 7, 18, 0.95) 70%);
+  border: 1px solid var(--qc-border-ice);
+  border-radius: 14px;
+  position: relative;
+  overflow: hidden;
+  padding: 24px;
+  box-shadow: inset 0 0 25px rgba(0, 240, 255, 0.1), var(--qc-glow-ice);
+  backdrop-filter: blur(16px);
+  margin: 20px 0;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.qc-containment-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--qc-ice-cyan);
+  box-shadow: 0 8px 32px rgba(0, 240, 255, 0.35), inset 0 0 30px rgba(191, 0, 255, 0.2);
+}
+
+.qc-containment-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--qc-ice-cyan), var(--qc-uv-violet), transparent);
+}
+
+.qc-hero-header {
+  border-left: 4px solid var(--qc-ice-cyan);
+  padding: 16px 22px;
+  background: linear-gradient(90deg, rgba(0, 240, 255, 0.08) 0%, rgba(191, 0, 255, 0.02) 100%);
+  border-radius: 0 12px 12px 0;
+  margin-bottom: 24px;
+}
+
+.qc-qubit-ring {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--qc-ice-cyan);
+  border-top-color: var(--qc-uv-violet);
+  border-radius: 50%;
+  animation: qc-superposition 3s linear infinite;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+.qc-telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin: 18px 0;
+}
+
+.qc-telemetry-node {
+  background: rgba(0, 240, 255, 0.03);
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  border-radius: 10px;
+  padding: 14px 18px;
+  position: relative;
+  transition: all 0.25s ease;
+}
+
+.qc-telemetry-node:hover {
+  background: rgba(0, 240, 255, 0.08);
+  border-color: var(--qc-ice-cyan);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.25);
+}
+
+.qc-telemetry-label {
+  font-family: var(--font-monospace, monospace);
+  font-size: 10px;
+  color: var(--qc-super-lavender);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.qc-telemetry-value {
+  font-size: 20px;
+  font-weight: 800;
+  color: #ffffff;
+  margin-top: 6px;
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+}
+
+.qc-qubit-pipeline {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 14px 6px;
+  margin: 20px 0;
+}
+
+.qc-pipeline-gate {
+  flex: 1;
+  min-width: 140px;
+  background: rgba(3, 7, 18, 0.85);
+  border: 1px solid var(--qc-border-ice);
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+  position: relative;
+}
+
+.qc-pipeline-gate.active {
+  border-color: var(--qc-uv-violet);
+  box-shadow: 0 0 16px rgba(191, 0, 255, 0.4);
+}
+
+.qc-pipeline-gate::after {
+  content: "➔";
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--qc-ice-cyan);
+  font-size: 11px;
+}
+
+.qc-pipeline-gate:last-child::after {
+  content: "";
+}
+
+.qc-gate-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--qc-ice-cyan);
+  font-family: var(--font-monospace, monospace);
+}
+
+.qc-gate-state {
+  font-size: 10px;
+  color: #8faec5;
+  margin-top: 4px;
+}
+
+.qc-badge-prob {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-family: var(--font-monospace, monospace);
+  font-weight: 700;
+  background: rgba(191, 0, 255, 0.15);
+  color: var(--qc-super-lavender);
+  border: 1px solid rgba(191, 0, 255, 0.4);
+}
+
+/* ==========================================================================
+   4. FAMILY 2: PHANTOM//STEALTH-OPS COMPONENTS (CHAMFERED RETICLE)
+   ========================================================================== */
+.so-chamfer-box {
+  background: var(--so-carbon-black);
+  border: 1px solid var(--so-border-reticle);
+  clip-path: polygon(
+    14px 0, 
+    100% 0, 
+    100% calc(100% - 14px), 
+    calc(100% - 14px) 100%, 
+    0 100%, 
+    0 14px
+  );
+  padding: 24px;
+  position: relative;
+  margin: 22px 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), inset 0 0 15px rgba(255, 0, 60, 0.08);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.so-chamfer-box:hover {
+  border-color: var(--so-ir-crimson);
+  box-shadow: 0 0 25px rgba(255, 0, 60, 0.35), inset 0 0 20px rgba(255, 0, 60, 0.15);
+}
+
+.so-reticle-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px dashed var(--so-border-reticle);
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+  font-family: var(--font-monospace, monospace);
+  font-size: 11px;
+}
+
+.so-reticle-target {
+  color: var(--so-ir-crimson);
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.so-target-crosshair {
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--so-ir-crimson);
+  border-radius: 50%;
+  position: relative;
+}
+.so-target-crosshair::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: -2px;
+  width: 16px;
+  height: 1px;
+  background: var(--so-ir-crimson);
+}
+.so-target-crosshair::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 5px;
+  width: 1px;
+  height: 16px;
+  background: var(--so-ir-crimson);
+}
+
+.so-stealth-banner {
+  background: linear-gradient(90deg, #ff003c 0%, #090d14 100%);
+  padding: 6px 14px;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-family: var(--font-monospace, monospace);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 100%, 0 100%);
+  margin-bottom: 16px;
+  display: inline-block;
+}
+
+.so-kill-matrix {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 16px 0;
+  font-family: var(--font-monospace, monospace);
+  font-size: 12px;
+}
+
+.so-kill-matrix th {
+  background: rgba(255, 0, 60, 0.12);
+  color: var(--so-night-amber);
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--so-border-reticle);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.so-kill-matrix td {
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: #c9d6df;
+}
+
+.so-kill-matrix tr:hover td {
+  background: rgba(255, 0, 60, 0.06);
+  color: #ffffff;
+}
+
+.so-bracket-container {
+  border-left: 2px solid var(--so-ir-crimson);
+  border-right: 2px solid var(--so-ir-crimson);
+  padding: 14px 18px;
+  background: rgba(9, 13, 20, 0.6);
+  position: relative;
+  margin: 16px 0;
+}
+.so-bracket-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 2px;
+  background: var(--so-ir-crimson);
+}
+.so-bracket-container::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 12px;
+  height: 2px;
+  background: var(--so-ir-crimson);
+}
+
+/* ==========================================================================
+   5. FAMILY 3: AETHER//LIQUID-HOLO (PRISMATIC IRIDESCENT GLASS)
+   ========================================================================== */
+.lh-prismatic-card {
+  background: var(--lh-glass-bg);
+  border-radius: 20px;
+  position: relative;
+  padding: 26px;
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  box-shadow: var(--lh-glow-prism), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  margin: 24px 0;
+  overflow: hidden;
+  border: 1px solid transparent;
+  background-clip: padding-box;
+}
+
+.lh-prismatic-card::before {
+  content: "";
+  position: absolute;
+  top: -2px; left: -2px; right: -2px; bottom: -2px;
+  background: linear-gradient(135deg, #00ffff, #ff00e5, #7cff00, #00ffff);
+  background-size: 300% 300%;
+  border-radius: 22px;
+  z-index: -1;
+  animation: lh-iridescent-flow 8s ease infinite;
+  opacity: 0.65;
+  transition: opacity 0.3s ease;
+}
+
+.lh-prismatic-card:hover::before {
+  opacity: 1;
+}
+
+.lh-pill-tabs {
+  display: inline-flex;
+  gap: 8px;
+  padding: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 20px;
+}
+
+.lh-pill-tab {
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #8faec5;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-decoration: none;
+}
+
+.lh-pill-tab.active {
+  background: linear-gradient(90deg, var(--lh-aqua), var(--lh-magenta));
+  color: #060814;
+  box-shadow: 0 4px 15px rgba(0, 255, 255, 0.4);
+}
+
+.lh-stat-cluster {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin: 18px 0;
+}
+
+.lh-stat-pod {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 14px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s ease;
+}
+
+.lh-stat-pod:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0, 255, 255, 0.4);
+}
+
+.lh-stat-title {
+  font-size: 11px;
+  color: #8faec5;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.lh-stat-number {
+  font-size: 24px;
+  font-weight: 800;
+  background: linear-gradient(90deg, #00ffff, #ff00e5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-top: 6px;
+}
+
+/* ==========================================================================
+   6. FAMILY 4: RETRO//GRID-84 (CRT CYBERDECK & PHOSPHOR TERMINAL)
+   ========================================================================== */
+.crt-terminal-frame {
+  background: var(--crt-screen-bg);
+  border: 2px solid var(--crt-phosphor);
+  border-radius: 14px;
+  position: relative;
+  padding: 22px;
+  margin: 24px 0;
+  box-shadow: inset 0 0 35px rgba(0, 0, 0, 0.95), 0 0 25px rgba(57, 255, 20, 0.25);
+  overflow: hidden;
+  animation: crt-flicker 0.15s infinite;
+}
+
+.crt-terminal-frame::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.35) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+  z-index: 2;
+  background-size: 100% 3px, 6px 100%;
+  pointer-events: none;
+}
+
+.crt-title-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--crt-phosphor);
+  padding-bottom: 8px;
+  margin-bottom: 14px;
+  font-family: var(--font-monospace, monospace);
+  font-size: 11px;
+  color: var(--crt-phosphor);
+  text-shadow: var(--crt-glow-phosphor);
+}
+
+.crt-terminal-prompt {
+  font-family: var(--font-monospace, monospace);
+  font-size: 13px;
+  color: var(--crt-phosphor);
+  text-shadow: var(--crt-glow-phosphor);
+  line-height: 1.6;
+}
+
+.crt-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 14px;
+  background: var(--crt-phosphor);
+  box-shadow: var(--crt-glow-phosphor);
+  animation: crt-cursor-blink 1s steps(2, start) infinite;
+  vertical-align: middle;
+  margin-left: 4px;
+}
+
+.crt-ascii-box {
+  font-family: var(--font-monospace, monospace);
+  white-space: pre;
+  color: var(--crt-phosphor);
+  line-height: 1.2;
+  font-size: 11px;
+  margin: 12px 0;
+}
+
+/* ==========================================================================
+   7. FAMILY 5: SOLARIS//ORBITAL (SATELLITE & SPACE TELEMETRY)
+   ========================================================================== */
+.solaris-orbit-card {
+  background: radial-gradient(circle at center, rgba(77, 124, 254, 0.12) 0%, rgba(2, 4, 10, 0.96) 80%);
+  border: 1px solid var(--so-orbital-line);
+  border-radius: 16px;
+  padding: 24px;
+  position: relative;
+  margin: 22px 0;
+  box-shadow: inset 0 0 30px rgba(77, 124, 254, 0.15), 0 0 20px rgba(0, 0, 0, 0.8);
+  overflow: hidden;
+}
+
+.solaris-orbit-card::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 280px;
+  height: 280px;
+  border: 1px dashed rgba(77, 124, 254, 0.2);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: solaris-orbit-spin 45s linear infinite;
+}
+
+.solaris-orbit-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 230, 0, 0.3);
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+}
+
+.solaris-orbit-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--so-solar-gold);
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.solaris-sat-badge {
+  background: rgba(255, 230, 0, 0.15);
+  border: 1px solid var(--so-solar-gold);
+  color: var(--so-solar-gold);
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  font-family: var(--font-monospace, monospace);
+}
+
+.solaris-telemetry-strip {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-family: var(--font-monospace, monospace);
+  font-size: 11px;
+  color: #8faec5;
+  margin: 14px 0;
+}
+
+.solaris-data-node {
+  border-left: 2px solid var(--so-plasma-blue);
+  padding-left: 10px;
+}
+
+.solaris-data-node strong {
+  color: #ffffff;
+  display: block;
+  font-size: 14px;
+}
+
+/* ==========================================================================
+   8. FAMILY 6: BIO//HAZARD-X (MALWARE QUARANTINE & TOXIC LAB)
+   ========================================================================== */
+.bio-quarantine-card {
+  background: var(--bio-vault-dark);
+  border: 2px solid var(--bio-alert-orange);
+  border-radius: 12px;
+  padding: 24px;
+  position: relative;
+  margin: 24px 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), var(--bio-glow-toxic);
+}
+
+.bio-hazard-stripe-bar {
+  height: 12px;
+  background: var(--bio-hazard-stripe);
+  border-radius: 6px;
+  margin-bottom: 16px;
+}
+
+.bio-vault-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--bio-acid-yellow);
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+}
+
+.bio-vault-title {
+  color: var(--bio-acid-yellow);
+  font-size: 16px;
+  font-weight: 800;
+  font-family: var(--font-monospace, monospace);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bio-severity-meter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-monospace, monospace);
+  font-size: 11px;
+  color: var(--bio-alert-orange);
+}
+
+.bio-detonation-pod {
+  background: rgba(255, 85, 0, 0.05);
+  border: 1px solid rgba(255, 85, 0, 0.3);
+  border-radius: 8px;
+  padding: 16px;
+  margin: 14px 0;
+  font-family: var(--font-monospace, monospace);
+}
+
+.bio-pod-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.bio-metric-item {
+  background: rgba(0, 0, 0, 0.4);
+  padding: 8px 12px;
+  border-radius: 6px;
+  border-left: 3px solid var(--bio-alert-orange);
+}
+.bio-metric-item .val {
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: bold;
+}
+.bio-metric-item .lbl {
+  color: #8faec5;
+  font-size: 10px;
+}
+
+/* ==========================================================================
+   9. EXTENDED DESIGN COLLECTION: AUDIO SPECTRUM & WIRETAP
+   ========================================================================== */
+@keyframes eq-bounce {
+  0%, 100% { height: 15%; }
+  50% { height: 95%; }
+}
+@keyframes waveform-glow {
+  0%, 100% { filter: drop-shadow(0 0 4px #00f0ff); opacity: 0.8; }
+  50% { filter: drop-shadow(0 0 12px #ff007f); opacity: 1; }
+}
+
+.cyber-audio-card {
+  background: radial-gradient(circle at center, rgba(255, 0, 127, 0.08) 0%, #06070d 85%);
+  border: 1px solid rgba(255, 0, 127, 0.4);
+  border-radius: 12px;
+  padding: 22px;
+  position: relative;
+  box-shadow: 0 0 25px rgba(255, 0, 127, 0.2), inset 0 0 20px rgba(0, 240, 255, 0.1);
+  margin: 22px 0;
+  overflow: hidden;
+}
+
+.eq-container {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 60px;
+  padding: 8px;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 6px;
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  margin: 14px 0;
+}
+.eq-bar {
+  flex: 1;
+  background: linear-gradient(180deg, #ff007f 0%, #ffe600 50%, #00f0ff 100%);
+  border-radius: 2px;
+  animation: eq-bounce 1.2s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   10. EXTENDED DESIGN COLLECTION: DRONE FLIR & GIMBAL RETICLE
+   ========================================================================== */
+.flir-gimbal-hud {
+  background: #080d08;
+  border: 2px solid #39ff14;
+  border-radius: 14px;
+  padding: 22px;
+  position: relative;
+  box-shadow: inset 0 0 30px rgba(0,0,0,0.9), 0 0 20px rgba(57, 255, 20, 0.25);
+  font-family: var(--font-monospace, monospace);
+  margin: 22px 0;
+}
+
+.flir-compass-ring {
+  width: 140px;
+  height: 140px;
+  border: 1px solid rgba(57, 255, 20, 0.5);
+  border-radius: 50%;
+  position: relative;
+  margin: 0 auto;
+  box-shadow: inset 0 0 15px rgba(57, 255, 20, 0.15);
+}
+
+/* ==========================================================================
+   11. EXTENDED DESIGN COLLECTION: SCADA REACTOR CONSOLE
+   ========================================================================== */
+.scada-reactor-card {
+  background: #111417;
+  border: 2px solid #ff9900;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.9), inset 0 0 20px rgba(255, 153, 0, 0.15);
+  margin: 22px 0;
+  position: relative;
+}
+
+.scada-rivet {
+  width: 8px;
+  height: 8px;
+  background: #404850;
+  border: 1px solid #1a2026;
+  border-radius: 50%;
+  box-shadow: inset 1px 1px 2px #fff, inset -1px -1px 2px #000;
+  position: absolute;
+}
+
+.scram-button {
+  background: linear-gradient(180deg, #ff2200 0%, #880000 100%);
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  width: 65px;
+  height: 65px;
+  font-weight: 900;
+  font-size: 11px;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(255, 34, 0, 0.6), inset 0 0 10px rgba(255, 255, 255, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* ==========================================================================
+   12. EXTENDED DESIGN COLLECTION: SYNTHWAVE RETRO ARCADE
+   ========================================================================== */
+.synthwave-arcade-card {
+  background: linear-gradient(180deg, #180928 0%, #080312 100%);
+  border: 2px solid #ff007f;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 0 30px rgba(255, 0, 127, 0.35), inset 0 0 20px rgba(0, 240, 255, 0.2);
+  margin: 22px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.synthwave-grid-floor {
+  height: 50px;
+  background: 
+    linear-gradient(rgba(255, 0, 127, 0.3) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.3) 1px, transparent 1px);
+  background-size: 20px 20px;
+  transform: perspective(100px) rotateX(45deg);
+  margin-top: 10px;
+}
+
+/* ==========================================================================
+   13. OPERATIONAL CYBERSECURITY & THREAT DOMAIN STYLES
+   ========================================================================== */
+.entropy-meter-card {
+  background: #0d121d;
+  border: 1px solid rgba(255, 153, 0, 0.4);
+  border-radius: 8px;
+  padding: 16px;
+  margin: 18px 0;
+  font-family: var(--font-monospace, monospace);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.7);
+}
+
+.entropy-track {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.entropy-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+
+.disasm-container {
+  background: #080c14;
+  border: 1px solid rgba(0, 255, 136, 0.35);
+  border-radius: 8px;
+  padding: 14px 18px;
+  font-family: var(--font-monospace, monospace);
+  font-size: 11.5px;
+  margin: 18px 0;
+  line-height: 1.6;
+  box-shadow: inset 0 0 20px rgba(0, 255, 136, 0.05);
+}
+
+.disasm-opcode {
+  color: #00ff88;
+  font-weight: 700;
+}
+
+.disasm-reg {
+  color: #00f0ff;
+}
+
+.disasm-imm {
+  color: #ff00e5;
+}
+
+.process-tree-card {
+  background: #060912;
+  border-left: 3px solid #00e5ff;
+  border-radius: 0 8px 8px 0;
+  padding: 16px 20px;
+  margin: 18px 0;
+  font-family: var(--font-monospace, monospace);
+}
+
+.devsecops-pipeline-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 10px 0;
+  margin: 16px 0;
+}
+
+.devsecops-gate {
+  flex: 1;
+  min-width: 130px;
+  background: #0a0f1d;
+  border: 1px solid rgba(0, 255, 157, 0.3);
+  border-radius: 6px;
+  padding: 10px 12px;
+  text-align: center;
+}
+
+.devsecops-gate.gate-pass {
+  border-color: #00ff9d;
+  box-shadow: 0 0 10px rgba(0, 255, 157, 0.2);
+}
+
+.devsecops-gate.gate-fail {
+  border-color: #ff0055;
+  box-shadow: 0 0 10px rgba(255, 0, 85, 0.2);
+}
+
+.purple-emulation-card {
+  background: radial-gradient(circle at top left, rgba(139, 92, 246, 0.12) 0%, #060912 85%);
+  border: 1px solid rgba(139, 92, 246, 0.4);
+  border-radius: 10px;
+  padding: 20px;
+  margin: 20px 0;
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.2);
+}
+
+.status-pill-blocked {
+  background: rgba(0, 255, 102, 0.15);
+  border: 1px solid #00ff66;
+  color: #00ff66;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.status-pill-logged {
+  background: rgba(0, 229, 255, 0.15);
+  border: 1px solid #00e5ff;
+  color: #00e5ff;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.status-pill-alerted {
+  background: rgba(255, 0, 85, 0.15);
+  border: 1px solid #ff0055;
+  color: #ff0055;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   14. ADVANCED CYBER WEAPONRY & DECEPTION SUITE
+   ========================================================================== */
+.sat-laser-card {
+  background: radial-gradient(circle at top right, rgba(0, 255, 102, 0.1) 0%, #03070d 80%);
+  border: 1px solid rgba(0, 255, 102, 0.4);
+  border-radius: 10px;
+  padding: 20px;
+  margin: 20px 0;
+  box-shadow: 0 0 25px rgba(0, 255, 102, 0.2);
+  font-family: var(--font-monospace, monospace);
+}
+
+.logic-wave-card {
+  background: #080c14;
+  border: 1px solid #38bdf8;
+  border-radius: 8px;
+  padding: 18px;
+  margin: 18px 0;
+  font-family: var(--font-monospace, monospace);
+  box-shadow: inset 0 0 20px rgba(56, 189, 248, 0.05);
+}
+
+.mem-alloc-card {
+  background: #0a0814;
+  border: 1px solid #c084fc;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 20px 0;
+  box-shadow: 0 0 20px rgba(192, 132, 252, 0.2);
+  font-family: var(--font-monospace, monospace);
+}
+
+.actor-dossier-card {
+  background: #0e070a;
+  border: 1px solid #e11d48;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 20px 0;
+  box-shadow: 0 0 25px rgba(225, 29, 72, 0.25);
+  font-family: var(--font-monospace, monospace);
+}
+
+.ebpf-ring-card {
+  background: #080d0d;
+  border: 1px solid #14b8a6;
+  border-radius: 8px;
+  padding: 18px;
+  margin: 18px 0;
+  font-family: var(--font-monospace, monospace);
+}
+
+.covert-channel-card {
+  background: #0c0814;
+  border: 1px solid #a855f7;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 20px 0;
+  box-shadow: 0 0 25px rgba(168, 85, 247, 0.2);
+  font-family: var(--font-monospace, monospace);
+}
+
+.cloud-iam-card {
+  background: #0d0a06;
+  border: 1px solid #ff9900;
+  border-radius: 8px;
+  padding: 18px;
+  margin: 18px 0;
+  font-family: var(--font-monospace, monospace);
+}
+
+.honeynet-grid-card {
+  background: #0d0a04;
+  border: 1px solid #d97706;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 20px 0;
+  box-shadow: 0 0 20px rgba(217, 119, 6, 0.2);
+  font-family: var(--font-monospace, monospace);
+}
+
+/* ==========================================================================
+   15. HOLOGRAPHIC GLASSMORPHISM CYBERSECURITY ENGINE (ZERO RF / PURE CYBER)
+   Frosted Glass | Iridescent Shimmer | Chromatic Aberration | Neon Refraction
+   ========================================================================== */
+
+@keyframes holo-shimmer-sweep {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes holo-float-glow {
+  0%, 100% {
+    box-shadow: 0 8px 32px 0 rgba(0, 240, 255, 0.2), inset 0 0 15px rgba(255, 255, 255, 0.06);
+    transform: translateY(0px);
+  }
+  50% {
+    box-shadow: 0 12px 40px 0 rgba(176, 38, 255, 0.28), inset 0 0 22px rgba(0, 240, 255, 0.12);
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes holo-beam-scan {
+  0% { transform: translateY(-100%); opacity: 0; }
+  50% { opacity: 0.6; }
+  100% { transform: translateY(1000%); opacity: 0; }
+}
+
+@keyframes holo-chroma-shift {
+  0% { filter: drop-shadow(-1px -1px 0 rgba(0, 240, 255, 0.6)) drop-shadow(1px 1px 0 rgba(255, 0, 128, 0.6)); }
+  50% { filter: drop-shadow(1px -1px 0 rgba(0, 255, 102, 0.6)) drop-shadow(-1px 1px 0 rgba(176, 38, 255, 0.6)); }
+  100% { filter: drop-shadow(-1px -1px 0 rgba(0, 240, 255, 0.6)) drop-shadow(1px 1px 0 rgba(255, 0, 128, 0.6)); }
+}
+
+/* Master Holographic Glass Container */
+.holo-glass-container {
+  position: relative;
+  background: linear-gradient(135deg, rgba(13, 20, 36, 0.72) 0%, rgba(7, 11, 20, 0.85) 50%, rgba(18, 10, 32, 0.75) 100%);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid rgba(0, 240, 255, 0.5);
+  border-left: 1px solid rgba(176, 38, 255, 0.4);
+  border-radius: 14px;
+  padding: 22px;
+  margin: 22px 0;
+  box-shadow: 0 12px 36px 0 rgba(0, 0, 0, 0.55), 0 0 24px rgba(0, 240, 255, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+  font-family: var(--font-monospace, monospace);
+  color: #e0f7f6;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.holo-glass-container:hover {
+  border-color: rgba(0, 240, 255, 0.7);
+  box-shadow: 0 16px 48px 0 rgba(0, 240, 255, 0.22), 0 0 30px rgba(176, 38, 255, 0.2), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+}
+
+/* Hologram Shimmer Ribbon */
+.holo-shimmer-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #00f0ff, #7000ff, #ff007f, #00ff88, #00f0ff);
+  background-size: 300% 100%;
+  animation: holo-shimmer-sweep 4s linear infinite;
+}
+
+/* Frosted Sub-Panels */
+.holo-subpanel {
+  background: rgba(255, 255, 255, 0.035);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 8px;
+  padding: 14px;
+  margin: 10px 0;
+  box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.02);
+}
+
+.holo-subpanel:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(0, 240, 255, 0.3);
+}
+
+/* Domain Specific Color Accents */
+.holo-red-accent {
+  background: linear-gradient(135deg, rgba(35, 8, 18, 0.75) 0%, rgba(14, 7, 14, 0.88) 100%);
+  border-top: 1px solid rgba(255, 0, 85, 0.6);
+  border-left: 1px solid rgba(255, 184, 0, 0.4);
+  box-shadow: 0 12px 36px 0 rgba(0, 0, 0, 0.6), 0 0 25px rgba(255, 0, 85, 0.16);
+}
+
+.holo-blue-accent {
+  background: linear-gradient(135deg, rgba(8, 20, 36, 0.75) 0%, rgba(6, 12, 24, 0.88) 100%);
+  border-top: 1px solid rgba(0, 229, 255, 0.6);
+  border-left: 1px solid rgba(0, 102, 255, 0.4);
+  box-shadow: 0 12px 36px 0 rgba(0, 0, 0, 0.6), 0 0 25px rgba(0, 229, 255, 0.16);
+}
+
+.holo-purple-accent {
+  background: linear-gradient(135deg, rgba(24, 10, 36, 0.75) 0%, rgba(12, 6, 20, 0.88) 100%);
+  border-top: 1px solid rgba(176, 38, 255, 0.6);
+  border-left: 1px solid rgba(255, 0, 128, 0.4);
+  box-shadow: 0 12px 36px 0 rgba(0, 0, 0, 0.6), 0 0 25px rgba(176, 38, 255, 0.18);
+}
+
+.holo-green-accent {
+  background: linear-gradient(135deg, rgba(8, 30, 20, 0.75) 0%, rgba(6, 16, 12, 0.88) 100%);
+  border-top: 1px solid rgba(0, 255, 102, 0.6);
+  border-left: 1px solid rgba(0, 240, 255, 0.4);
+  box-shadow: 0 12px 36px 0 rgba(0, 0, 0, 0.6), 0 0 25px rgba(0, 255, 102, 0.16);
+}
+
+.holo-gold-accent {
+  background: linear-gradient(135deg, rgba(32, 24, 8, 0.78) 0%, rgba(14, 12, 6, 0.88) 100%);
+  border-top: 1px solid rgba(255, 215, 0, 0.65);
+  border-left: 1px solid rgba(255, 184, 0, 0.45);
+  box-shadow: 0 12px 36px 0 rgba(0, 0, 0, 0.6), 0 0 25px rgba(255, 215, 0, 0.18);
+}
+
+.holo-amber-accent {
+  background: linear-gradient(135deg, rgba(30, 16, 6, 0.78) 0%, rgba(14, 8, 6, 0.88) 100%);
+  border-top: 1px solid rgba(255, 136, 0, 0.65);
+  border-left: 1px solid rgba(255, 85, 0, 0.45);
+  box-shadow: 0 12px 36px 0 rgba(0, 0, 0, 0.6), 0 0 25px rgba(255, 136, 0, 0.18);
+}
+
+/* ROP Chain Gadget Stack */
+.holo-rop-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  padding-left: 16px;
+  border-left: 2px dashed rgba(176, 38, 255, 0.4);
+}
+
+/* Forensic Timestamp Row */
+.holo-timestomp-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 4px;
+  border-left: 3px solid transparent;
+  font-family: var(--font-monospace, monospace);
+  font-size: 11px;
+}
+
+/* MITRE ATT&CK Matrix Heatmap Grid */
+.holo-heatmap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px;
+}
+
+.holo-heatmap-cell {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  padding: 8px;
+  font-size: 10.5px;
+  transition: all 0.2s ease;
+}
+
+.holo-heatmap-cell:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 240, 255, 0.6);
+  box-shadow: 0 4px 14px rgba(0, 240, 255, 0.2);
+}
+
+/* Hologram Badges & Indicators */
+.holo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 4px;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.holo-badge-cyan {
+  border-color: rgba(0, 240, 255, 0.5);
+  color: #00f0ff;
+  background: rgba(0, 240, 255, 0.08);
+  box-shadow: 0 0 8px rgba(0, 240, 255, 0.2);
+}
+
+.holo-badge-red {
+  border-color: rgba(255, 0, 85, 0.5);
+  color: #ff0055;
+  background: rgba(255, 0, 85, 0.08);
+  box-shadow: 0 0 8px rgba(255, 0, 85, 0.2);
+}
+
+.holo-badge-purple {
+  border-color: rgba(176, 38, 255, 0.5);
+  color: #b026ff;
+  background: rgba(176, 38, 255, 0.08);
+  box-shadow: 0 0 8px rgba(176, 38, 255, 0.2);
+}
+
+.holo-badge-emerald {
+  border-color: rgba(0, 255, 102, 0.5);
+  color: #00ff66;
+  background: rgba(0, 255, 102, 0.08);
+  box-shadow: 0 0 8px rgba(0, 255, 102, 0.2);
+}
+
+.holo-badge-amber {
+  border-color: rgba(255, 184, 0, 0.5);
+  color: #ffb800;
+  background: rgba(255, 184, 0, 0.08);
+  box-shadow: 0 0 8px rgba(255, 184, 0, 0.2);
+}
+
+/* Hologram Grid Overlay Pattern */
+.holo-grid-bg {
+  background-image: 
+    linear-gradient(rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Glass Interactive Buttons */
+.holo-glass-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.holo-glass-btn:hover {
+  background: rgba(0, 240, 255, 0.18);
+  border-color: #00f0ff;
+  color: #00f0ff;
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.35);
+  transform: translateY(-1px);
+}
+
+
+

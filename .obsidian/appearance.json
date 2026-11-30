@@ -1,0 +1,8 @@
+{
+  "cssTheme": "VoidNexus",
+  "enabledCssSnippets": [
+    "futuristic-hud",
+    "void-nexus",
+    "tactical-design-systems"
+  ]
+}

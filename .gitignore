@@ -1,0 +1,11 @@
+# Volatile workspace state
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/workspace
+.obsidian/cache
+
+# OS & Obsidian trash
+.trash/
+.DS_Store
+Thumbs.db
+desktop.ini
